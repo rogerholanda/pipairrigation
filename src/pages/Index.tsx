@@ -10,8 +10,9 @@ import pivotImg from "@/assets/pivot-irrigation.jpg";
 import pivotImg2 from "@/assets/pivot-irrigation-2.jpg";
 import microImg from "@/assets/micro-sprinkler.jpg";
 import exercicio9Img from "@/assets/exercicio9-layout.png";
+import ebookAsset from "@/assets/ebook-irrigacao.pdf.asset.json";
 
-const PDF_PLACEHOLDER_URL = "#download-ebook";
+const EBOOK_PDF_URL = ebookAsset.url;
 
 const quotes = [
   {
@@ -103,7 +104,9 @@ export default function Index() {
               Calculadora
             </button>
             <a
-              href={PDF_PLACEHOLDER_URL}
+              href={EBOOK_PDF_URL}
+              target="_blank"
+              rel="noopener"
               className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg gradient-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity shadow-sm"
             >
               <Download size={15} />
@@ -133,7 +136,9 @@ export default function Index() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <a
-              href={PDF_PLACEHOLDER_URL}
+              href={EBOOK_PDF_URL}
+              target="_blank"
+              rel="noopener"
               className="flex items-center gap-2 px-8 py-3.5 rounded-xl gradient-primary text-primary-foreground font-semibold shadow-elegant hover:opacity-90 transition-opacity text-base"
             >
               <Download size={18} />
