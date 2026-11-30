@@ -105,8 +105,7 @@ export default function Index() {
             </button>
             <a
               href={EBOOK_PDF_URL}
-              target="_blank"
-              rel="noopener"
+              download="ebook-programas-computacionais-para-irrigacao.pdf"
               className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg gradient-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity shadow-sm"
             >
               <Download size={15} />
@@ -137,8 +136,7 @@ export default function Index() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <a
               href={EBOOK_PDF_URL}
-              target="_blank"
-              rel="noopener"
+              download="ebook-programas-computacionais-para-irrigacao.pdf"
               className="flex items-center gap-2 px-8 py-3.5 rounded-xl gradient-primary text-primary-foreground font-semibold shadow-elegant hover:opacity-90 transition-opacity text-base"
             >
               <Download size={18} />
