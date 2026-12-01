@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
-import { X, Calculator, Droplets, Ruler, Waves, Gauge, CircleDot, LayoutGrid, GitBranch, Link2, ArrowLeft, Printer } from "lucide-react";
+import { X, Calculator, Droplets, Ruler, Waves, Gauge, CircleDot, LayoutGrid, GitBranch, Link2, ArrowLeft, Printer, Network } from "lucide-react";
 import { printReport, br } from "@/lib/printReport";
 import DiameterCalculator from "./DiameterCalculator";
 import PivotCalculator from "./PivotCalculator";
 import PumpingCalculator from "./PumpingCalculator";
 import LocalizedCalculator from "./LocalizedCalculator";
 import SubunidadeCalculator from "./SubunidadeCalculator";
+import NonRectangularSubunitCalculator from "./NonRectangularSubunitCalculator";
 import TwoDiameterCalculator from "./TwoDiameterCalculator";
 import PairedLateralsCalculator from "./PairedLateralsCalculator";
 
@@ -41,12 +42,13 @@ const calcCards = [
   { id: "pumping", title: "Bombeamento", desc: "Potência e carga da bomba", icon: Gauge },
   { id: "localized", title: "Sub Trapezoidal", desc: "Subunidade trapezoidal", icon: CircleDot },
   { id: "subunidade", title: "Rede de Irrigação", desc: "Projeto de subunidade", icon: LayoutGrid },
+  { id: "nonrectangular", title: "Subunidade Não Retangular", desc: "Até quatro subáreas", icon: Network },
   { id: "twodiam", title: "2 Diâmetros", desc: "Tubulação com dois diâmetros", icon: GitBranch },
   { id: "paired", title: "Emparelhadas", desc: "Laterais emparelhadas", icon: Link2 },
 ];
 
 export default function IrrigationCalculator({ open, onClose }: IrrigationCalculatorProps) {
-  const [activeTab, setActiveTab] = useState<"home" | "colebrook" | "diameter" | "pivot" | "pumping" | "localized" | "subunidade" | "twodiam" | "paired">("home");
+  const [activeTab, setActiveTab] = useState<"home" | "colebrook" | "diameter" | "pivot" | "pumping" | "localized" | "subunidade" | "nonrectangular" | "twodiam" | "paired">("home");
   const [flowUnit, setFlowUnit] = useState<"m3h" | "Lh">("m3h");
   const [flow, setFlow] = useState("");
   const [length, setLength] = useState("");
@@ -261,6 +263,9 @@ export default function IrrigationCalculator({ open, onClose }: IrrigationCalcul
 
         {/* Subunidade calculator */}
         {activeTab === "subunidade" && <SubunidadeCalculator />}
+
+        {/* Non-rectangular subunit calculator */}
+        {activeTab === "nonrectangular" && <NonRectangularSubunitCalculator />}
 
         {/* Two Diameter calculator */}
         {activeTab === "twodiam" && <TwoDiameterCalculator />}
