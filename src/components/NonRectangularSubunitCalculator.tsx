@@ -12,6 +12,7 @@ import {
 const TERTIARY_DIAMETERS = ["26.9", "35.7", "48.1", "72.5", "97.6"];
 const LATERAL_DIAMETERS = ["13", "13.6", "16", "20"];
 const CONNECTIONS = ["3.8", "5.0", "7.6"];
+const CONNECTION_CAPTION: Record<string, string> = { "3.8": "Pequena", "5.0": "Padrão", "7.6": "Grande" };
 const ROUGHNESS_OPTIONS = ["0.008116", "0.003334"];
 const IDS = ["AB", "BC", "CD", "DE"] as const;
 const STORAGE_KEY = "subunidade-nao-retangular-inputs-v1";
@@ -299,7 +300,7 @@ export default function NonRectangularSubunitCalculator() {
               <NumInput label="Vazão do emissor (L/h)" value={inputs.emitterFlow} onChange={value => update("emitterFlow", value)} />
               <NumInput label="Distância do 1º emissor à terciária (m)" value={inputs.firstEmitterDistance} onChange={value => update("firstEmitterDistance", value)} />
               <NumInput label="Pressão nominal (m.c.a.)" value={inputs.nominalPressure} onChange={value => update("nominalPressure", value)} />
-              <SelectInput label="Tipo de conexão emissor/lateral" value={inputs.connection} onChange={value => update("connection", value)} editable options={CONNECTIONS.map(value => ({ value, label: `${value} mm` }))} />
+              <SelectInput label="Tipo de conexão emissor/lateral" value={inputs.connection} onChange={value => update("connection", value)} editable options={CONNECTIONS.map(value => ({ value, label: `${value} mm` }))} caption={CONNECTION_CAPTION[inputs.connection] ?? ""} />
               <NumInput label="Temperatura da água (°C)" value={inputs.temperature} onChange={value => update("temperature", value)} />
             </div>
           </Section>
@@ -418,12 +419,13 @@ function NumInput({ label, value, onChange, disabled }: { label: string; value: 
   );
 }
 
-function SelectInput({ label, value, onChange, options, editable = false }: {
+function SelectInput({ label, value, onChange, options, editable = false, caption = "" }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
   options: { value: string; label: string }[];
   editable?: boolean;
+  caption?: string;
 }) {
   const [editing, setEditing] = useState(false);
   return (
@@ -461,6 +463,7 @@ function SelectInput({ label, value, onChange, options, editable = false }: {
           </button>
         )}
       </div>
+      {caption && <p className="mt-1 text-xs font-medium text-muted-foreground font-body">{caption}</p>}
     </div>
   );
 }
