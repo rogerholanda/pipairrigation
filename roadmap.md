@@ -4,3 +4,5 @@
 - [x] Montar as três abas e o relatório para impressão/PDF.
 - [x] Adicionar a calculadora à tela Calculadoras Hidráulicas, após Rede de Irrigação.
 - [x] Testar cálculos, compilação e o fluxo completo no preview.
+- [x] Inserir o exercício de Subunidade Não Retangular no menu Exercícios, com enunciado e figura.
+- [x] Verificar a abertura e a apresentação do novo exercício no preview.

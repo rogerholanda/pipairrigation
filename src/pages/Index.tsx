@@ -10,6 +10,7 @@ import pivotImg from "@/assets/pivot-irrigation.jpg";
 import pivotImg2 from "@/assets/pivot-irrigation-2.jpg";
 import microImg from "@/assets/micro-sprinkler.jpg";
 import exercicio9Img from "@/assets/exercicio9-layout.png";
+import exercicioSubunidadeImg from "@/assets/exercicio-subunidade-nao-retangular.png.asset.json";
 import ebookAsset from "@/assets/ebook-irrigacao.pdf.asset.json";
 
 const EBOOK_PDF_URL = ebookAsset.url;
@@ -77,6 +78,7 @@ export default function Index() {
   const [exercicio8Open, setExercicio8Open] = useState(false);
   const [exercicio9Open, setExercicio9Open] = useState(false);
   const [exercicio10Open, setExercicio10Open] = useState(false);
+  const [exercicio11Open, setExercicio11Open] = useState(false);
 
   return (
     <div className="min-h-screen bg-background font-body">
@@ -277,7 +279,7 @@ export default function Index() {
                   <ChevronDown size={14} />
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="bg-card border border-border shadow-lg z-50">
+              <DropdownMenuContent className="max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto bg-card border border-border shadow-lg z-50">
                 <DropdownMenuItem className="cursor-pointer" onSelect={() => setExercicio1Open(true)}>Exercício 1</DropdownMenuItem>
                 <DropdownMenuItem className="cursor-pointer" onSelect={() => setExercicio2Open(true)}>Exercício 2</DropdownMenuItem>
                 <DropdownMenuItem className="cursor-pointer" onSelect={() => setExercicio3Open(true)}>Exercício 3</DropdownMenuItem>
@@ -288,6 +290,7 @@ export default function Index() {
                 <DropdownMenuItem className="cursor-pointer" onSelect={() => setExercicio8Open(true)}>Exercício 8</DropdownMenuItem>
                 <DropdownMenuItem className="cursor-pointer" onSelect={() => setExercicio9Open(true)}>Exercício 9</DropdownMenuItem>
                 <DropdownMenuItem className="cursor-pointer" onSelect={() => setExercicio10Open(true)}>Exercício 10</DropdownMenuItem>
+                <DropdownMenuItem className="cursor-pointer" onSelect={() => setExercicio11Open(true)}>Exercício 11</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
@@ -502,6 +505,34 @@ export default function Index() {
             </p>
             <p className="text-muted-foreground italic">
               (Utilize a calculadora Pivô central).
+            </p>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* ── EXERCÍCIO 11 MODAL ── */}
+      <Dialog open={exercicio11Open} onOpenChange={setExercicio11Open}>
+        <DialogContent className="max-w-3xl max-h-[85vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Exercício 11 — Aplicação prática</DialogTitle>
+            <DialogDescription>Subunidade de irrigação não retangular</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 text-sm text-muted-foreground font-body leading-relaxed text-justify">
+            <p>
+              Na subunidade representada na figura a seguir, a separação entre laterais é de 5,0 m. Nos trechos <em>AB</em>, <em>BC</em> e <em>CD</em>, os comprimentos das tubulações laterais são, nessa ordem, 50 m, 100 m e 75 m; no trecho <em>DE</em>, cuja área tem formato trapezoidal, o comprimento da primeira lateral é 56 m e o da última lateral é 19 m. O diâmetro das tubulações laterais é de 16 mm. O espaçamento entre gotejadores é de 0,5 m, com 1,0 gotejador/planta; a vazão nominal do gotejador é 4,0 L h⁻¹ à pressão de 10 m c.a.
+            </p>
+            <div className="flex justify-center">
+              <img
+                src={exercicioSubunidadeImg.url}
+                alt="Esquema da subunidade não retangular com os trechos AB, BC, CD e DE"
+                className="w-full max-w-2xl rounded-lg border border-border bg-card"
+              />
+            </div>
+            <p>
+              Calcular o decréscimo da carga de pressão na tubulação terciária se os diâmetros internos das tubulações para os respectivos trechos <em>AB</em>, <em>BC</em>, <em>CD</em> e <em>DE</em> forem 70,6 mm, 59,2 mm, 46,4 mm e 36,4 mm.
+            </p>
+            <p className="italic">
+              (Utilize a calculadora Subunidade Não Retangular).
             </p>
           </div>
         </DialogContent>
