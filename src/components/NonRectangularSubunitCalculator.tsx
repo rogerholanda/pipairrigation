@@ -287,7 +287,7 @@ export default function NonRectangularSubunitCalculator() {
               <NumInput label="Nº de emissores/planta" value={inputs.emittersPerPlant} onChange={value => update("emittersPerPlant", value)} />
               <NumInput label="Comp. da maior lateral na subunidade (m)" value={inputs.maxLateralLength} onChange={value => update("maxLateralLength", value)} />
               <SelectInput label="Diâmetro interno das laterais (mm)" value={inputs.lateralDiameter} onChange={value => update("lateralDiameter", value)} editable options={LATERAL_DIAMETERS.map(value => ({ value, label: `${value} mm` }))} />
-              <SelectInput label="Rugosidade absoluta da lateral (mm)" value={inputs.lateralRoughness} onChange={value => update("lateralRoughness", value)} editable options={ROUGHNESS_OPTIONS.map(value => ({ value, label: value }))} />
+              <SelectInput label="Rugosidade absoluta (mm)" value={inputs.lateralRoughness} onChange={value => update("lateralRoughness", value)} editable options={ROUGHNESS_OPTIONS.map(value => ({ value, label: value }))} />
             </div>
             <OrientationRow value={inputs.lateralOrientation} onChange={value => update("lateralOrientation", value)} />
             <div className="mt-4 max-w-[calc(50%-0.5rem)]">
