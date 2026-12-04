@@ -6,3 +6,5 @@
 - [x] Testar cálculos, compilação e o fluxo completo no preview.
 - [x] Inserir o exercício de Subunidade Não Retangular no menu Exercícios, com enunciado e figura.
 - [x] Verificar a abertura e a apresentação do novo exercício no preview.
+- [x] Substituir o Exercício 2 pelo enunciado e a figura do PDF Exemplo 1.21 enviado.
+- [x] Verificar o Exercício 2 atualizado no preview.

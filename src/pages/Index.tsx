@@ -10,6 +10,7 @@ import pivotImg from "@/assets/pivot-irrigation.jpg";
 import pivotImg2 from "@/assets/pivot-irrigation-2.jpg";
 import microImg from "@/assets/micro-sprinkler.jpg";
 import exercicio9Img from "@/assets/exercicio9-layout.png";
+import exercicio2Img from "@/assets/exercicio2-reservatorios.png.asset.json";
 import exercicioSubunidadeImg from "@/assets/exercicio-subunidade-nao-retangular.png.asset.json";
 import ebookAsset from "@/assets/ebook-irrigacao.pdf.asset.json";
 
@@ -351,13 +352,18 @@ export default function Index() {
 
       {/* ── EXERCÍCIO 2 MODAL ── */}
       <Dialog open={exercicio2Open} onOpenChange={setExercicio2Open}>
-        <DialogContent className="max-w-lg">
+        <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="font-display text-lg">Exemplo 1.21</DialogTitle>
           </DialogHeader>
           <p className="text-sm text-muted-foreground font-body leading-relaxed text-justify">
-            A água a 20 °C será transportada de um grande reservatório para um canal de irrigação por meio de uma tubulação de PVC cujo comprimento é de 200 m. A vazão desejada é de 20 m³·h⁻¹. A diferença de nível, ΔZ, entre os pontos 1 e 2 é de 5,0 m. O início e o final da tubulação estão a 1,0 m da superfície da água nos reservatórios. Conforme esquematizado na Figura 1.32. Determine o diâmetro comercial da tubulação, o decréscimo da carga de pressão. (Utilize a calculadora Diâmetro).
+            A água a 20 °C será transportada de um grande reservatório para um canal de irrigação por meio de uma tubulação de PVC cujo comprimento é de 200 m. A vazão desejada é de 20 m³·h⁻¹. A diferença de nível entre os pontos 1 e 2 é de 5,0 m. O início e o final da tubulação estão a 1,0 m da superfície da água nos reservatórios. Conforme esquematizado na Figura a seguir. Determine o diâmetro comercial da tubulação e o decréscimo da carga de pressão. (Utilize a calculadora Diâmetro)
           </p>
+          <img
+            src={exercicio2Img.url}
+            alt="Tubulação entre dois reservatórios, com registro de gaveta, curva de 45° e diferença de nível de 5,0 m."
+            className="mx-auto w-full max-w-lg h-auto"
+          />
         </DialogContent>
       </Dialog>
 
