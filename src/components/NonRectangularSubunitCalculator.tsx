@@ -14,6 +14,7 @@ const LATERAL_DIAMETERS = ["13", "13.6", "16", "20"];
 const CONNECTIONS = ["3.8", "5.0", "7.6"];
 const CONNECTION_CAPTION: Record<string, string> = { "3.8": "Pequena", "5.0": "Padrão", "7.6": "Grande" };
 const ROUGHNESS_OPTIONS = ["0.008116", "0.003334"];
+const ROUGHNESS_MATERIAL: Record<string, string> = { "0.008116": "PEBD", "0.003334": "PVC" };
 const IDS = ["AB", "BC", "CD", "DE"] as const;
 const STORAGE_KEY = "subunidade-nao-retangular-inputs-v1";
 
@@ -287,7 +288,7 @@ export default function NonRectangularSubunitCalculator() {
               <NumInput label="Nº de emissores/planta" value={inputs.emittersPerPlant} onChange={value => update("emittersPerPlant", value)} />
               <NumInput label="Comp. da maior lateral na subunidade (m)" value={inputs.maxLateralLength} onChange={value => update("maxLateralLength", value)} />
               <SelectInput label="Diâmetro interno das laterais (mm)" value={inputs.lateralDiameter} onChange={value => update("lateralDiameter", value)} editable options={LATERAL_DIAMETERS.map(value => ({ value, label: `${value} mm` }))} />
-              <SelectInput label="Rugosidade absoluta (mm)" value={inputs.lateralRoughness} onChange={value => update("lateralRoughness", value)} editable options={ROUGHNESS_OPTIONS.map(value => ({ value, label: value }))} />
+              <SelectInput label="Rugosidade absoluta (mm)" value={inputs.lateralRoughness} onChange={value => update("lateralRoughness", value)} editable options={ROUGHNESS_OPTIONS.map(value => ({ value, label: value }))} tag={ROUGHNESS_MATERIAL[inputs.lateralRoughness] ?? ""} />
             </div>
             <OrientationRow value={inputs.lateralOrientation} onChange={value => update("lateralOrientation", value)} />
             <div className="mt-4 max-w-[calc(50%-0.5rem)]">
@@ -419,13 +420,14 @@ function NumInput({ label, value, onChange, disabled }: { label: string; value: 
   );
 }
 
-function SelectInput({ label, value, onChange, options, editable = false, caption = "" }: {
+function SelectInput({ label, value, onChange, options, editable = false, caption = "", tag = "" }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
   options: { value: string; label: string }[];
   editable?: boolean;
   caption?: string;
+  tag?: string;
 }) {
   const [editing, setEditing] = useState(false);
   return (
@@ -462,6 +464,7 @@ function SelectInput({ label, value, onChange, options, editable = false, captio
             {editing ? "Lista" : "✏️"}
           </button>
         )}
+        {tag && <span className="self-center shrink-0 text-xs font-semibold text-primary font-body">{tag}</span>}
       </div>
       {caption && <p className="mt-1 text-xs font-medium text-muted-foreground font-body">{caption}</p>}
     </div>
