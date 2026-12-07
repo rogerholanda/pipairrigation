@@ -39,10 +39,10 @@ const calcCards = [
   { id: "colebrook", title: "Colebrook", desc: "Fator de atrito e perda de carga", icon: Droplets },
   { id: "diameter", title: "Diâmetro", desc: "Diâmetro comercial da tubulação", icon: Ruler },
   { id: "pivot", title: "Pivô Central", desc: "Dimensionamento de pivô", icon: Waves },
-  { id: "pumping", title: "Bombeamento", desc: "Potência e carga da bomba", icon: Gauge },
   { id: "localized", title: "Sub Trapezoidal", desc: "Subunidade trapezoidal", icon: CircleDot },
   { id: "subunidade", title: "Rede de Irrigação", desc: "Projeto de subunidade", icon: LayoutGrid },
   { id: "nonrectangular", title: "Subunidade Não Retangular", desc: "Até quatro subáreas", icon: Network },
+  { id: "pumping", title: "Bombeamento", desc: "Potência e carga da bomba", icon: Gauge },
   { id: "twodiam", title: "2 Diâmetros", desc: "Tubulação com dois diâmetros", icon: GitBranch },
   { id: "paired", title: "Emparelhadas", desc: "Laterais emparelhadas", icon: Link2 },
 ];
@@ -224,14 +224,14 @@ export default function IrrigationCalculator({ open, onClose }: IrrigationCalcul
             <p className="text-sm text-muted-foreground font-body mb-5 text-center">
               Selecione uma calculadora para começar
             </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="grid grid-cols-3 gap-3 sm:gap-4">
               {calcCards.map((card) => {
                 const Icon = card.icon;
                 return (
                   <button
                     key={card.id}
                     onClick={() => setActiveTab(card.id as any)}
-                    className="group flex flex-col items-center gap-3 p-5 rounded-2xl border border-border bg-muted/50 hover:border-primary hover:bg-primary/5 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
+                    className="group flex flex-col items-center gap-3 p-4 sm:p-5 rounded-2xl border border-border bg-muted/50 hover:border-primary hover:bg-primary/5 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
                   >
                     <div className="w-12 h-12 rounded-xl gradient-primary flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
                       <Icon size={22} className="text-primary-foreground" />
