@@ -288,7 +288,7 @@ export default function NonRectangularSubunitCalculator() {
               <NumInput label="Nº de emissores/planta" value={inputs.emittersPerPlant} onChange={value => update("emittersPerPlant", value)} />
               <NumInput label="Comp. da maior lateral na subunidade (m)" value={inputs.maxLateralLength} onChange={value => update("maxLateralLength", value)} />
               <SelectInput label="Diâmetro interno das laterais (mm)" value={inputs.lateralDiameter} onChange={value => update("lateralDiameter", value)} editable options={LATERAL_DIAMETERS.map(value => ({ value, label: `${value} mm` }))} />
-              <SelectInput label="Rugosidade absoluta (mm)" value={inputs.lateralRoughness} onChange={value => update("lateralRoughness", value)} editable options={ROUGHNESS_OPTIONS.map(value => ({ value, label: value }))} tag={ROUGHNESS_MATERIAL[inputs.lateralRoughness] ?? ""} />
+              <SelectInput className="col-span-2 sm:col-span-1" label="Rugosidade absoluta (mm)" value={inputs.lateralRoughness} onChange={value => update("lateralRoughness", value)} editable options={ROUGHNESS_OPTIONS.map(value => ({ value, label: value }))} tag={ROUGHNESS_MATERIAL[inputs.lateralRoughness] ?? ""} />
             </div>
             <OrientationRow value={inputs.lateralOrientation} onChange={value => update("lateralOrientation", value)} />
             <div className="mt-4 max-w-[calc(50%-0.5rem)]">
@@ -420,7 +420,7 @@ function NumInput({ label, value, onChange, disabled }: { label: string; value: 
   );
 }
 
-function SelectInput({ label, value, onChange, options, editable = false, caption = "", tag = "" }: {
+function SelectInput({ label, value, onChange, options, editable = false, caption = "", tag = "", className = "" }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
@@ -428,10 +428,11 @@ function SelectInput({ label, value, onChange, options, editable = false, captio
   editable?: boolean;
   caption?: string;
   tag?: string;
+  className?: string;
 }) {
   const [editing, setEditing] = useState(false);
   return (
-    <div>
+    <div className={className}>
       <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5 font-body">{label}</label>
       <div className="flex gap-2">
         {editable && editing ? (
