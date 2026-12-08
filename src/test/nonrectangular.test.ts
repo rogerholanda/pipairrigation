@@ -85,6 +85,23 @@ describe("Subunidade de Irrigação não retangular", () => {
     expect(Number.isFinite(result.tertiaryHeadLoss)).toBe(true);
   });
 
+  it("usa o comprimento próprio do trecho DE (CTDE), e não o resto do comprimento da terciária", () => {
+    const inputs = baseInputs();
+    inputs.subareaCount = "4";
+    inputs.subareas = [
+      area({ shape: "Trapezoidal", length: "10", lateralLength: "20", sectionLength: "30" }),
+      area({ shape: "Trapezoidal", length: "10", lateralLength: "20", sectionLength: "30" }),
+      area({ shape: "Trapezoidal", length: "10", lateralLength: "20", sectionLength: "30" }),
+      area({ shape: "Trapezoidal", length: "10", lateralLength: "20", sectionLength: "25" }),
+    ];
+
+    const longTertiary = calculateNonRectangular({ ...inputs, tertiaryLength: "500" });
+    const shortTertiary = calculateNonRectangular({ ...inputs, tertiaryLength: "60" });
+
+    expect(longTertiary.subareas[3].headLoss).toBe(shortTertiary.subareas[3].headLoss);
+    expect(longTertiary.tertiaryHeadLoss).toBe(shortTertiary.tertiaryHeadLoss);
+  });
+
   it("usa coeficiente 0,5 com três diâmetros estritamente decrescentes", () => {
     const inputs = baseInputs();
     inputs.subareaCount = "3";

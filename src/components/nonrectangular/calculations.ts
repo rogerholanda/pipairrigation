@@ -261,7 +261,7 @@ export function calculateNonRectangular(inputs: NonRectangularInputs): NonRectan
   if (![2, 3, 4].includes(count)) throw new Error("Selecione de 2 a 4 subáreas.");
   if (inputs.subareas.length < count) throw new Error("Preencha os dados das subáreas.");
 
-  const tertiaryLength = requirePositive(toNumber(inputs.tertiaryLength, "Comprimento da Terciária"), "Comprimento da Terciária");
+  requirePositive(toNumber(inputs.tertiaryLength, "Comprimento da Terciária"), "Comprimento da Terciária");
   const lateralSpacing = requirePositive(toNumber(inputs.lateralSpacing, "Espaçamento entre laterais"), "Espaçamento entre laterais");
   const emitterSpacing = requirePositive(toNumber(inputs.emitterSpacing, "Espaçamento entre emissores"), "Espaçamento entre emissores");
   const emitterFlow = requirePositive(toNumber(inputs.emitterFlow, "Vazão do emissor"), "Vazão do emissor");
@@ -334,7 +334,7 @@ export function calculateNonRectangular(inputs: NonRectangularInputs): NonRectan
 
       const deInput = activeInputs[3];
       const deLength = deInput.shape === "Trapezoidal"
-        ? tertiaryLength - activeInputs.slice(0, 3).reduce((sum, area) => sum + toNumber(area.length, "Comprimento da 1ª lateral"), 0)
+        ? toNumber(deInput.sectionLength, "Comprimento do trecho DE")
         : toNumber(deInput.length, "Comprimento do trecho DE");
       requirePositive(deLength, "Comprimento do trecho DE");
       const deLateralCount = round(deLength / lateralSpacing, 2);
