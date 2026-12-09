@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { BookOpen, Download, Calculator, Droplets, Waves, ChevronDown, Leaf, Sun, BookMarked } from "lucide-react";
 import IrrigationCalculator from "@/components/IrrigationCalculator";
+import AccountButton from "@/components/AccountButton";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import heroImg from "@/assets/hero-irrigation.jpg";
 import dripImg from "@/assets/drip-irrigation.jpg";
@@ -85,7 +86,7 @@ export default function Index() {
     <div className="min-h-screen bg-background font-body">
       {/* ── NAVBAR ── */}
       <nav className="fixed top-0 left-0 right-0 z-40 bg-card/90 backdrop-blur-sm border-b border-border shadow-sm">
-        <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap gap-3 items-center justify-between">
           <div className="flex items-center gap-2.5">
             <Droplets size={22} className="text-primary" />
             <span className="font-display font-semibold text-foreground text-base leading-tight">
@@ -99,6 +100,7 @@ export default function Index() {
             <a href="#autor" className="hover:text-primary transition-colors">Autor</a>
           </div>
           <div className="flex items-center gap-2">
+            <AccountButton />
             <button
               onClick={() => setCalcOpen(true)}
               className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-secondary/10 text-secondary text-sm font-semibold hover:bg-secondary/20 transition-colors"
